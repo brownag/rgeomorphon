@@ -242,6 +242,19 @@ cal <- geomorphon_calibrate(
 
 expect_true(is.data.frame(cal))
 
+# spatial_null = TRUE populates toroidal null means and observed-minus-null deltas
+cal_null <- geomorphon_calibrate(
+  swp,
+  targets_sub[["musym"]],
+  forms = "forms10",
+  spatial_null = TRUE
+)
+expect_true(is.data.frame(cal_null))
+expect_equal(nrow(cal_null), 2L)
+expect_true(all(c("mean_null_nmi", "delta_nmi", "delta_edge_f1") %in% names(cal_null)))
+expect_true(any(is.finite(cal_null$delta_nmi)))
+expect_true(any(is.finite(cal_null$delta_edge_f1)))
+
 # A run holding only a forms6 layer must not be scored as forms10
 fake_run <- geomorphons(sub_dem, search = 5, skip = 0, flat_angle_deg = 1, forms = "forms6")
 names(fake_run) <- "forms6"  # one layer that names a taxonomy
