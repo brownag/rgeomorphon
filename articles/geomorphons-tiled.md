@@ -247,7 +247,7 @@ system.time({
 ```
 
     ##    user  system elapsed 
-    ##   1.182   0.253   8.153
+    ##   0.672   0.198   4.969
 
 ``` r
 

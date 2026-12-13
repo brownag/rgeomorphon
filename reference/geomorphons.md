@@ -266,7 +266,7 @@ system.time({
     )
 })
 #>    user  system elapsed 
-#>   0.033   0.000   0.024 
+#>   0.016   0.004   0.014 
 
 plot(c(dem, rg))
 ```
